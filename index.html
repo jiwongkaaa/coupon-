@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>러블리 소원 쿠폰</title>
+<style>
+    body {
+        font-family: "Comic Sans MS", cursive; /* 폰트 변경 가능 */
+        background-color: #d5f5d5; /* 페이지 배경색 변경 가능 */
+        text-align: center;
+        padding: 20px;
+    }
+    h1 {
+        color: #ff66a3; /* 제목 색상 */
+        font-size: 2em; /* 제목 크기 */
+        margin-bottom: 20px;
+    }
+    .coupon {
+        background: white; /* 쿠폰 배경색 */
+        width: 300px; /* 쿠폰 카드 너비 */
+        border: 3px dashed #ff66a3; /* 테두리 스타일 */
+        border-radius: 15px;
+        margin: 15px auto;
+        padding: 15px;
+        position: relative;
+        transition: 0.3s;
+    }
+    .coupon img {
+        width: 50px; /* 아이콘 크기 */
+        margin-bottom: 10px;
+    }
+    .coupon-title {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    .barcode {
+        margin-top: 10px;
+        font-family: monospace;
+        font-size: 1.2em;
+        letter-spacing: 2px;
+    }
+    .expiry {
+        font-size: 0.8em;
+        color: gray;
+        margin-top: 5px;
+    }
+    .used {
+        opacity: 0.5; /* 사용 완료 시 투명도 */
+        background-color: #f0f0f0;
+        border-color: gray;
+    }
+    button {
+        background-color: #ff66a3;
+        color: white;
+        border: none;
+        padding: 7px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:disabled {
+        background-color: gray;
+        cursor: not-allowed;
+    }
+</style>
+</head>
+<body>
+
+<h1>💝 러블리 소원 쿠폰 💝</h1>
+
+<!-- 쿠폰 목록 -->
+<div class="coupon" id="coupon1">
+    <img src="https://img.icons8.com/ios/100/000000/massage.png"/>
+    <div class="coupon-title">안마 쿠폰</div>
+    <div class="barcode">|||| ||| || |||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon1')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon2">
+    <img src="https://img.icons8.com/ios/100/000000/tea.png"/>
+    <div class="coupon-title">소원 들어주기 쿠폰</div>
+    <div class="barcode">||| || |||| |||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon2')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon3">
+    <img src="https://img.icons8.com/ios/100/000000/handshake.png"/>
+    <div class="coupon-title">화해하자 쿠폰</div>
+    <div class="barcode">|| ||| || ||||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon3')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon4">
+    <img src="https://img.icons8.com/ios/100/000000/calendar.png"/>
+    <div class="coupon-title">데이트 선택권</div>
+    <div class="barcode">||| ||| | ||||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon4')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon5">
+    <img src="https://img.icons8.com/ios/100/000000/kiss.png"/>
+    <div class="coupon-title">뽀뽀 쿠폰</div>
+    <div class="barcode">||| || || |||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon5')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon6">
+    <img src="https://img.icons8.com/ios/100/000000/ok.png"/>
+    <div class="coupon-title">무조건 화풀기 쿠폰</div>
+    <div class="barcode">|| ||| |||| |</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon6')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon7">
+    <img src="https://img.icons8.com/ios/100/000000/thumbs-up.png"/>
+    <div class="coupon-title">무조건 OK 쿠폰</div>
+    <div class="barcode">||| | |||| ||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon7')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon8">
+    <img src="https://img.icons8.com/ios/100/000000/running.png"/>
+    <div class="coupon-title">달려와 줘! 쿠폰</div>
+    <div class="barcode">|| ||| || | ||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon8')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon9">
+    <img src="https://img.icons8.com/ios/100/000000/hug.png"/>
+    <div class="coupon-title">포옹 쿠폰</div>
+    <div class="barcode">||| ||| || |</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon9')">이용하기</button>
+</div>
+
+<div class="coupon" id="coupon10">
+    <img src="https://img.icons8.com/ios/100/000000/star.png"/>
+    <div class="coupon-title">아무 소원 하나 들어주기 쿠폰</div>
+    <div class="barcode">|| || ||| |||</div>
+    <div class="expiry">유효기간: 2026년 7월 31일까지</div>
+    <button onclick="useCoupon('coupon10')">이용하기</button>
+</div>
+
+<script>
+function useCoupon(id) {
+    if(confirm("이 쿠폰을 이용하시겠습니까?")) {
+        document.getElementById(id).classList.add("used");
+        document.querySelector(`#${id} button`).disabled = true;
+        localStorage.setItem(id, "used");
+    }
+}
+
+// 페이지 로드시 사용 상태 복원
+window.onload = function() {
+    for(let i=1; i<=10; i++) {
+        let id = "coupon" + i;
+        if(localStorage.getItem(id) === "used") {
+            document.getElementById(id).classList.add("used");
+            document.querySelector(`#${id} button`).disabled = true;
+        }
+    }
+};
+</script>
+
+</body>
+</html>
